@@ -1,1 +1,1 @@
-
+pip install networkx matplotlib
