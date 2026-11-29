@@ -65,6 +65,12 @@ A primeira frente do trabalho seguiu uma metodologia estruturada em 5 fases (det
 > *Para explorar interativamente, importe o arquivo `valoris_corp.json` no [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).*  
 > `![Matriz de Gap Analysis VC-DETECT](./assets/vc_detect_matrix.png)`
 
+Para visualizar, editar ou gerar/atualizar os arquivos JSON de camadas usados no projeto:
+
+1. Acesse o **MITRE ATT&CK Navigator** (web ou instância local).
+2. Clique em **Open Existing Layer** (ou na opção de carregar camada/arquivo `.json`).
+3. Selecione e adicione o arquivo JSON desejado da pasta `layers/` (ex.: `valoris_corp_2.json`, `heatmap_valoris.json`, `valoris-detect.json`, `akira.json`, `inc_ransom.json`, `qilin.json`, `the_gentlemen.json` ou `Bear_APT.json`).
+4. Após realizar alterações ou análises visuais no Navigator, exporte novamente o arquivo `.json` para a pasta `layers/` antes de rodar os scripts de validação e grafo.
 ---
 
 ## 🕸️ 5. O Que Foi Realizado: Etapa 2 — Modelagem com Teoria dos Grafos
