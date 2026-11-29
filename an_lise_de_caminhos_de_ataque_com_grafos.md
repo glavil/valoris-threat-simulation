@@ -12,6 +12,8 @@ Enquanto a matriz do ATT&CK Navigator permite visualizar isoladamente quais téc
 2. **Identificação de Gargalos (*Betweenness Centrality*):** Quais técnicas funcionam como "pontes" críticas na cadeia de ataque, onde a implementação de um único controle defensivo rompe múltiplas rotas de invasão?
 3. **Caminho de Menor Resistência (*Shortest Path / Dijkstra*):** Qual é a sequência de passos com menor custo operacional para um atacante sair do acesso inicial e atingir o impacto máximo na organização?
 
+<img width="1227" height="339" alt="image" src="https://github.com/user-attachments/assets/ccb75f25-2fbb-484f-a014-8eba545d0151" />
+
 ---
 
 ## 2. Arquitetura Matemática do Grafo
@@ -77,7 +79,8 @@ A visualização gerada pelo script (`Matplotlib`) consolida toda a análise em 
 * **Círculos Vermelhos / Azul-Turquesa / Verdes:** Técnicas mapeadas conforme o Score da Valoris (`1`, `2` e `3`).
 * **Tamanho dos Círculos:** Proporcional à **Centralidade de Intermediação** (*Betweenness Centrality*).
 
->  **\[Insira aqui a imagem gerada pelo script\]**
+> <img width="6600" height="3900" alt="attack_graph" src="https://github.com/user-attachments/assets/204461ee-9cc6-4b6f-869f-e9e535324b3c" />
+
 >
 > *Sugestão de caminho no repositório: `![Grafo de Ataque Valoris Corp](./valoris_project/attack_graph.png)`*
 
