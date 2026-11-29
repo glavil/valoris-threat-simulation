@@ -1,4 +1,4 @@
-# 🛡️ Valoris Financial Platform — Threat Intelligence, Maturidade Defensiva e Análise de Caminhos de Ataque (MITRE ATT&CK® & Teoria dos Grafos)
+# Valoris Financial Platform — Threat Intelligence, Maturidade Defensiva e Análise de Caminhos de Ataque (MITRE ATT&CK® & Teoria dos Grafos)
 
 > **Domínio:** Setor Financeiro / Fintech & Digital Banking  
 > **Arquitetura Avaliada:** Híbrida (Windows Active Directory On-Premises + AWS Cloud & SaaS)  
@@ -7,7 +7,7 @@
 
 ---
 
-## 📌 1. Visão Geral e Contexto do Projeto
+## 1. Visão Geral e Contexto do Projeto
 
 Este repositório documenta um estudo completo de **Avaliação de Postura Defensiva (*Security Posture Assessment*)**, **Inteligência de Ameaças Cibernéticas (*Cyber Threat Intelligence* - CTI)** e **Modelagem Matemática de Caminhos de Ataque** aplicado à **Valoris Financial Platform**.
 
@@ -20,20 +20,20 @@ Para responder a essas questões, o projeto combinou **mapeamento tático no MIT
 
 ---
 
-## 🏢 2. Apresentação da Empresa: Valoris Financial Platform
+## 2. Apresentação da Empresa: Valoris Financial Platform
 
 A **Valoris Financial Platform** é uma instituição financeira de médio porte, nativa digital (*fintech* / banco digital), focada em crédito automatizado, pagamentos instantâneos, gestão de contas corporativas (PJ/PF) e plataforma de investimentos.
 
 Por operar em um ambiente altamente regulado e lidar diariamente com transações financeiras críticas e dados sensíveis de clientes, a resiliência operacional e a detecção precoce de intrusões são requisitos essenciais de negócio.
 
-### 📐 Dimensão e Arquitetura Tecnológica
+### Dimensão e Arquitetura Tecnológica
 * **Porte Operacional:** Aproximadamente 1.200 colaboradores distribuídos entre engenharia de software, operações financeiras, atendimento e suporte corporativo.
 * **Ambiente Corporativo (*On-Premises*):** Gestão de identidades centralizada em **Windows Active Directory (AD)**, estações de trabalho Windows e servidores internos.
 * **Ambiente em Nuvem (*Cloud & SaaS*):** APIs bancárias, microsserviços Linux e bancos de dados hospedados na **Amazon Web Services (AWS)**, integrados a plataformas SaaS corporativas.
 
 ---
 
-## 🎯 3. Escala de Avaliação de Maturidade Defensiva (1 a 3)
+##  3. Escala de Avaliação de Maturidade Defensiva (1 a 3)
 
 A postura interna da Valoris foi estruturada na camada **`valoris_corp.json`** do MITRE ATT&CK Navigator utilizando uma escala padronizada de **1 a 3**, calibrada visualmente no *Scoring Gradient* do Navigator para evitar distorções de leitura:
 
@@ -45,7 +45,7 @@ A postura interna da Valoris foi estruturada na camada **`valoris_corp.json`** d
 
 ---
 
-## 🔍 4. O Que Foi Realizado: Etapa 1 — Threat Intelligence & MITRE ATT&CK
+##  4. O Que Foi Realizado: Etapa 1 — Threat Intelligence & MITRE ATT&CK
 
 A primeira frente do trabalho seguiu uma metodologia estruturada em 5 fases (detalhada também em [`METODOLOGIA_ANALISE.md`](./METODOLOGIA_ANALISE.md)):
 
@@ -61,7 +61,7 @@ A primeira frente do trabalho seguiu uma metodologia estruturada em 5 fases (det
 5. **Gap Analysis (`VC-DETECT`):**
    * Confronto direto entre a camada interna da Valoris (`Valoris Corp`) e o *heatmap* dos adversários, ajustando o gradiente de visualização (`Low value: 1` até `High value: 3`) para evidenciar técnicas simultaneamente exploradas pelos atacantes e vulneráveis internamente.
 
-> 🖼️ **Visualização da Matriz Final (`VC-DETECT`):**  
+>  **Visualização da Matriz Final (`VC-DETECT`):**  
 > *Para explorar interativamente, importe o arquivo `valoris_corp.json` no [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).*  
 > `![Matriz de Gap Analysis VC-DETECT](./assets/vc_detect_matrix.png)`
 
@@ -73,7 +73,7 @@ Para visualizar, editar ou gerar/atualizar os arquivos JSON de camadas usados no
 4. Após realizar alterações ou análises visuais no Navigator, exporte novamente o arquivo `.json` para a pasta `layers/` antes de rodar os scripts de validação e grafo.
 ---
 
-## 🕸️ 5. O Que Foi Realizado: Etapa 2 — Modelagem com Teoria dos Grafos
+## 5. O Que Foi Realizado: Etapa 2 — Modelagem com Teoria dos Grafos
 
 Para ir além da visão matricial estática e analisar **como os ataques encadeiam etapas ao longo da Kill Chain**, foi desenvolvido um pipeline em **Python** (`scripts/attack_graph.py`) utilizando **`NetworkX`** e **`Matplotlib`**.
 
@@ -97,7 +97,7 @@ Para ir além da visão matricial estática e analisar **como os ataques encadei
 3. **Análise de Caminho de Menor Resistência (Algoritmo de Dijkstra):**
    * Calculou a trajetória de menor custo defensivo acumulado desde um *threat actor* específico (`[TA] INC Ransom`) até uma técnica de impacto, evidenciando como falhas em controle de sessão, movimentação lateral e exfiltração reduzem o esforço necessário para comprometer o ambiente. *(Nota metodológica: como o grafo conecta todas as técnicas de uma tática à tática seguinte, o custo calculado representa a menor resistência estrutural dentro do modelo).*
 
-> 🖼️ **Visualização do Grafo de Ameaças e Maturidade:**  
+>  **Visualização do Grafo de Ameaças e Maturidade:**  
 > `![Grafo de Ameaças Valoris Corp](./valoris_project/attack_graph.png)`
 
 ---
@@ -115,36 +115,3 @@ Com base no cruzamento entre **recorrência dos Threat Actors**, **scores intern
 
 ---
 
-## 📁 7. Estrutura do Repositório
-
-```text
-valoris-threat-simulation/
-├── README.md                        # Documentação executiva e técnica completa do projeto
-├── METODOLOGIA_ANALISE.md           # Passo a passo detalhado da investigação CTI e Gap Analysis
-├── valoris_corp.json                # Camada de maturidade da Valoris para o ATT&CK Navigator
-├── scripts/
-│   └── attack_graph.py              # Script Python (NetworkX + Matplotlib) para análise em grafos
-├── valoris_project/
-│   └── attack_graph.png             # Grafo gerado com Threat Actors e nomes das técnicas
-└── assets/
-    └── ...                          # Capturas de tela do VenariX e do ATT&CK Navigator
-```
-
----
-
-## ⚙️ 8. Como Executar o Script de Grafos Localmente
-
-1. Certifique-se de ter o **Python 3.10+** instalado.
-2. Instale as dependências necessárias:
-   ```bash
-   pip install networkx matplotlib
-   ```
-3. Execute o script de análise:
-   ```bash
-   python scripts/attack_graph.py
-   ```
-4. O script criará automaticamente (caso não exista) o diretório `valoris_project/`, lerá o `valoris_corp.json`, exibirá no terminal as métricas de sobreposição, centralidade e caminho mínimo (Dijkstra) e exportará a imagem atualizada em `valoris_project/attack_graph.png`.
-
----
-
-*Projeto desenvolvido para demonstração prática de Cyber Threat Intelligence, Engenharia de Detecção, Gestão de Riscos e Modelagem de Caminhos de Ataque.*
