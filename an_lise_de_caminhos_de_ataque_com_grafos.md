@@ -94,17 +94,3 @@ Certifique-se de ter o Python 3.10+ instalado e instale as dependências:
 pip install networkx matplotlib
 ```
 
-### Execução
-Execute o script localizado na pasta `scripts/`:
-```bash
-python scripts/attack_graph.py
-```
-
-Ao rodar, o script automaticamente:
-1. Cria a pasta `valoris_project/` e gera o arquivo `valoris_corp.json` caso ainda não exista no diretório.
-2. Imprime no terminal o ranking de sobreposição de *Threat Actors*, os nós de maior centralidade e o caminho mínimo de Dijkstra.
-3. Exporta a imagem em alta resolução (`300 DPI`) em `valoris_project/attack_graph.png`.
-
----
-
-*Documentação técnica complementar ao mapeamento MITRE ATT&CK® — Projeto Valoris Financial Platform.*
