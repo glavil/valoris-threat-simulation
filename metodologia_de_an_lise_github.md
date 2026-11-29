@@ -14,6 +14,8 @@ O processo de avaliação foi dividido em **5 etapas sequenciais**, partindo da 
 4. **Análise de Intersecção e Geração de Heatmap**
 5. **Gap Analysis: Cruzamento de Maturidade e Priorização**
 
+Para entender como funciona a maturidade cibernética da empresa fictícia selecionada, entrar no caminho:
+https://github.com/glavil/valoris-threat-simulation/blob/main/script/MITRE%20ATT%26CK%20NAVIGATOR/valoris_corp.json
 ---
 
 ## 1.Filtragem de Ameaças Reais
