@@ -1,10 +1,10 @@
-# 🕸️ Análise de Caminhos de Ataque com Teoria dos Grafos — Valoris Corp
+# Análise de Caminhos de Ataque com Teoria dos Grafos — Valoris Corp
 
 Este documento detalha a implementação computacional desenvolvida em Python para transformar o mapeamento estático de maturidade defensiva (**MITRE ATT&CK®**) e os perfis de grupos criminosos em um **modelo dinâmico de Grafos Direcionados e Ponderados (*Attack Graphs*)**.
 
 ---
 
-## 🎯 1. Objetivo da Modelagem em Grafos
+## 1. Objetivo da Modelagem em Grafos
 
 Enquanto a matriz do ATT&CK Navigator permite visualizar isoladamente quais técnicas estão vulneráveis ou bloqueadas, a aplicação de **Teoria dos Grafos** responde a perguntas estratégicas de engenharia de segurança:
 
@@ -14,7 +14,7 @@ Enquanto a matriz do ATT&CK Navigator permite visualizar isoladamente quais téc
 
 ---
 
-## 🏗️ 2. Arquitetura Matemática do Grafo
+## 2. Arquitetura Matemática do Grafo
 
 O sistema modela o cenário de ameaças como um grafo direcionado ponderado $G = (V, E)$ utilizando a biblioteca **`NetworkX`**:
 
@@ -36,7 +36,7 @@ O **peso ($w$)** de cada aresta representa a resistência defensiva da Valoris C
 
 ---
 
-## 📊 3. Algoritmos e Métricas Extraídas
+## 3. Algoritmos e Métricas Extraídas
 
 ### 1. Sobreposição de Threat Actors (*Degree & Overlap Analysis*)
 O script cruza as técnicas atribuídas a cada grupo para identificar vetores recorrentes no setor financeiro:
@@ -70,20 +70,20 @@ Aplicando `nx.dijkstra_path` a partir de um grupo específico (ex.: **`[TA] INC 
 
 ---
 
-## 🖼️ 4. Representação Visual do Grafo
+## 4. Representação Visual do Grafo
 
 A visualização gerada pelo script (`Matplotlib`) consolida toda a análise em um único mapa relacional:
 * **Quadrados Roxos:** Threat Actors monitorados.
 * **Círculos Vermelhos / Azul-Turquesa / Verdes:** Técnicas mapeadas conforme o Score da Valoris (`1`, `2` e `3`).
 * **Tamanho dos Círculos:** Proporcional à **Centralidade de Intermediação** (*Betweenness Centrality*).
 
-> 🖼️ **\[Insira aqui a imagem gerada pelo script\]**
+>  **\[Insira aqui a imagem gerada pelo script\]**
 >
 > *Sugestão de caminho no repositório: `![Grafo de Ataque Valoris Corp](./valoris_project/attack_graph.png)`*
 
 ---
 
-## ⚙️ 5. Como Executar o Script
+## 5. Como Executar o Script
 
 ### Pré-requisitos
 Certifique-se de ter o Python 3.10+ instalado e instale as dependências:
