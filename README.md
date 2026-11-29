@@ -102,7 +102,7 @@ Para ir além da visão matricial estática e analisar **como os ataques encadei
 
 ---
 
-## 🚀 6. Roadmap de Remediação Priorizado
+## 6. Roadmap de Remediação Priorizado
 
 Com base no cruzamento entre **recorrência dos Threat Actors**, **scores internos (1 e 2)** e **centralidade no grafo**, as ações defensivas foram priorizadas em três ondas:
 
